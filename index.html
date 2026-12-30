@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="NETVERSE — Interactive Computer Networks Learning Platform. Don't just learn networks. Explore how they work."
+    />
+    <meta name="theme-color" content="#F8F7F4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#101112" media="(prefers-color-scheme: dark)" />
+    <title>NETVERSE — Interactive Computer Networks Laboratory</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23171717'/%3E%3Ccircle cx='9' cy='22' r='2.5' fill='%23D4B982'/%3E%3Ccircle cx='16' cy='9' r='2.5' fill='%23F5F4F0'/%3E%3Ccircle cx='23' cy='22' r='2.5' fill='%23D4B982'/%3E%3Cpath d='M9 22L16 9L23 22H9Z' stroke='%23D4B982' stroke-width='1.5' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('netverse-preferences');
+          var theme = null;
+          if (stored) {
+            var parsed = JSON.parse(stored);
+            theme = parsed && parsed.state && parsed.state.theme;
+          }
+          if (!theme) {
+            theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          }
+          if (theme === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {
+          /* Ignore storage errors */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
